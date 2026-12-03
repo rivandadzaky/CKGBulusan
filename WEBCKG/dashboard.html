@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard Admin — Cek Kesehatan Gratis Puskesmas Bulusan</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FCF9F5">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+  <div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="34" height="34" decoding="async">
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">CKG Puskesmas Bulusan</span>
+          <span class="brand__sub">Dashboard admin</span>
+        </span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu dashboard">
+        <button type="button" class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+          Data Pemeriksaan &amp; Laporan
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-jadwal" aria-controls="panel-jadwal" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+          Kelola Tempat &amp; Jadwal
+        </button>
+      </div>
+
+      <div class="topbar__user">
+        <span class="topbar__email" id="userEmail">—</span>
+        <button type="button" class="btn btn--ghost btn--sm" id="btnPassword" title="Ganti password akun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="hide-sm">Password</span>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener" title="Buka formulir peserta di tab baru">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/></svg>
+          <span class="hide-sm">Form</span>
+        </a>
+        <button type="button" class="btn btn--ghost btn--sm" id="btnLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+          <span class="hide-sm">Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap wrap--wide">
+
+      <!-- ================= TAB 1: DATA & LAPORAN ================= -->
+      <section id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+
+        <div class="section-head">
+          <div class="section-head__titles">
+            <h2>Data Pemeriksaan &amp; Laporan</h2>
+            <p>Pantau peserta, periksa NIK, dan unduh laporan sesuai filter.</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="btnRefresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Muat ulang data
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi__label">Total Peserta</span>
+            <span class="kpi__value" id="kpiTotal">0</span>
+            <span class="kpi__note" id="kpiTotalNote">Belum ada data</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Peserta Hari Ini</span>
+            <span class="kpi__value" id="kpiHariIni">0</span>
+            <span class="kpi__note" id="kpiHariIniNote">Data yang diinput hari ini</span>
+          </div>
+          <div class="kpi kpi--alert">
+            <span class="kpi__label">Risiko Tinggi</span>
+            <span class="kpi__value" id="kpiRisiko">0</span>
+            <span class="kpi__note">Tensi &ge; 140/90 mmHg atau gula &ge; 200 mg/dL</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Filter &amp; Pencarian</h3>
+          </div>
+
+          <div class="filters">
+            <div class="field" data-field="filterKegiatan">
+              <label class="field__label" for="filterKegiatan"><span>Tempat &amp; Tanggal</span></label>
+              <select id="filterKegiatan">
+                <option value="">Semua kegiatan</option>
+              </select>
+            </div>
+
+            <div class="field" data-field="filterDari">
+              <label class="field__label" for="filterDari"><span>Dari tanggal</span></label>
+              <input id="filterDari" type="date">
+            </div>
+
+            <div class="field" data-field="filterSampai">
+              <label class="field__label" for="filterSampai"><span>Sampai tanggal</span></label>
+              <input id="filterSampai" type="date">
+            </div>
+
+            <div class="field" data-field="filterCari">
+              <label class="field__label" for="filterCari"><span>Cari nama / NIK</span></label>
+              <input id="filterCari" type="search" placeholder="Nama peserta atau 16 digit NIK" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <span class="filter-summary" id="filterSummary">—</span>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnResetFilter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              Reset filter
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnExcel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+              Unduh Excel
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnCsv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Unduh CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-scroll" id="tableScroll">
+            <table class="data" id="tableData">
+              <thead>
+                <tr>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Tempat</th>
+                  <th scope="col">Nama</th>
+                  <th scope="col">NIK</th>
+                  <th scope="col">No. HP</th>
+                  <th scope="col" class="num">Usia</th>
+                  <th scope="col">Status Kawin</th>
+                  <th scope="col" class="num">BB (kg)</th>
+                  <th scope="col" class="num">TB (cm)</th>
+                  <th scope="col" class="num">IMT</th>
+                  <th scope="col" class="num">LP (cm)</th>
+                  <th scope="col" class="num">Tensi</th>
+                  <th scope="col" class="num">Gula</th>
+                  <th scope="col" class="num">Kolesterol</th>
+                  <th scope="col" class="num">Asam Urat</th>
+                  <th scope="col">Merokok</th>
+                  <th scope="col" style="text-align:right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyData">
+                <tr>
+                  <td colspan="17" class="td-empty">
+                    <div class="loading-row">
+                      <div class="skeleton" style="width:55%"></div>
+                      <div class="skeleton"></div>
+                      <div class="skeleton"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="tableFootInfo">Memuat data…</span>
+
+            <div class="pagination" id="pagination" hidden>
+              <label class="pagination__size" for="pageSize">
+                <span>Baris</span>
+                <select id="pageSize">
+                  <option value="10">10</option>
+                  <option value="25" selected>25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+
+              <div class="pagination__nav">
+                <button type="button" class="btn btn--secondary btn--sm pagination__btn" id="pagePrev" aria-label="Halaman sebelumnya" title="Halaman sebelumnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="pagination__info" id="pageInfo" aria-live="polite">Halaman 1 dari 1</span>
+                <button type="button" class="btn btn--secondary btn--sm pagination__btn" id="pageNext" aria-label="Halaman berikutnya" title="Halaman berikutnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <span class="scroll-hint">Geser tabel ke samping untuk melihat kolom lain.</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 2: KELOLA JADWAL ================= -->
+      <section id="panel-jadwal" role="tabpanel" aria-labelledby="tab-jadwal" hidden>
+
+        <div class="section-head">
+          <div class="section-head__titles">
+            <h2>Kelola Tempat &amp; Jadwal</h2>
+            <p>Tambahkan lokasi, atur tanggal, lalu bagikan tautan khusus ke petugas lapangan.</p>
+          </div>
+        </div>
+
+        <div class="jadwal-grid">
+
+          <form class="panel" id="formJadwal" novalidate>
+            <div class="panel__head">
+              <h3 class="panel__title" id="jadwalFormTitle">Tambah Tempat &amp; Jadwal</h3>
+              <button type="button" class="link-btn" id="btnBatalEditJadwal" hidden>Batal edit</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field" data-field="namaTempat">
+                <label class="field__label" for="namaTempat">
+                  <span>Nama Tempat <span class="field__req" aria-hidden="true">*</span></span>
+                </label>
+                <input id="namaTempat" type="text" maxlength="160" placeholder="Contoh: Balai Kelurahan Bulusan" aria-required="true">
+                <p class="field__error" id="err-namaTempat"></p>
+              </div>
+
+              <div class="field" data-field="tanggalJadwal">
+                <label class="field__label" for="tanggalJadwal">
+                  <span>Tanggal Pelaksanaan <span class="field__req" aria-hidden="true">*</span></span>
+                </label>
+                <input id="tanggalJadwal" type="date" aria-required="true">
+                <p class="field__error" id="err-tanggalJadwal"></p>
+              </div>
+
+              <div class="field" data-field="keteranganJadwal">
+                <label class="field__label" for="keteranganJadwal">
+                  <span>Keterangan</span>
+                </label>
+                <textarea id="keteranganJadwal" rows="2" maxlength="240" placeholder="Contoh: Posbindu RW 03, pukul 08.00–11.00"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary mt-4" id="btnSimpanJadwal">Simpan Jadwal</button>
+          </form>
+
+          <div>
+            <div class="panel__head" style="margin-bottom:12px">
+              <h3 class="panel__title">Daftar Jadwal</h3>
+              <span class="badge badge--neutral" id="jadwalCount">0 kegiatan</span>
+            </div>
+            <div id="kegiatanList" class="kegiatan-list">
+              <div class="panel"><div class="loading-row">
+                <div class="skeleton" style="width:60%"></div>
+                <div class="skeleton"></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Ganti password admin -->
+  <dialog id="modalPassword" class="modal modal--narrow" aria-labelledby="modalPasswordTitle">
+    <div class="modal__head">
+      <div>
+        <h3 id="modalPasswordTitle">Ganti Password</h3>
+        <p class="modal__sub">Minimal 8 karakter. Gunakan password baru saat login berikutnya.</p>
+      </div>
+      <button type="button" class="icon-btn" data-act="close" aria-label="Tutup dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <form id="formPassword" novalidate>
+      <div class="modal__body">
+        <div class="field-grid">
+          <div class="field" data-field="pwCurrent">
+            <label class="field__label" for="pwCurrent">
+              <span>Password saat ini <span class="field__req" aria-hidden="true">*</span></span>
+              <button type="button" class="link-btn" data-toggle="pwCurrent" aria-controls="pwCurrent" aria-pressed="false">Tampilkan</button>
+            </label>
+            <input id="pwCurrent" type="password" autocomplete="current-password" placeholder="Password yang dipakai sekarang" aria-required="true" aria-describedby="err-pwCurrent">
+            <p class="field__error" id="err-pwCurrent"></p>
+          </div>
+
+          <div class="field" data-field="pwNew">
+            <label class="field__label" for="pwNew">
+              <span>Password baru <span class="field__req" aria-hidden="true">*</span></span>
+              <button type="button" class="link-btn" data-toggle="pwNew" aria-controls="pwNew" aria-pressed="false">Tampilkan</button>
+            </label>
+            <input id="pwNew" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" aria-required="true" aria-describedby="err-pwNew">
+            <p class="field__hint is-visible">Disarankan gabungan huruf, angka, dan simbol.</p>
+            <p class="field__error" id="err-pwNew"></p>
+          </div>
+
+          <div class="field" data-field="pwConfirm">
+            <label class="field__label" for="pwConfirm">
+              <span>Ulangi password baru <span class="field__req" aria-hidden="true">*</span></span>
+              <button type="button" class="link-btn" data-toggle="pwConfirm" aria-controls="pwConfirm" aria-pressed="false">Tampilkan</button>
+            </label>
+            <input id="pwConfirm" type="password" autocomplete="new-password" placeholder="Ketik ulang password baru" aria-required="true" aria-describedby="err-pwConfirm">
+            <p class="field__error" id="err-pwConfirm"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button type="button" class="btn btn--secondary" data-act="cancel">Batal</button>
+        <button type="submit" class="btn btn--primary" id="btnSavePassword">Simpan Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalEdit" class="modal" aria-labelledby="modalEditTitle"></dialog>
+
+  <script src="js/lib/supabase.js"></script>
+  <script src="js/lib/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/password.js"></script>
+  <script src="js/jadwal.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

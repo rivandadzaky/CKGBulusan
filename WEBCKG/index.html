@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Form Cek Kesehatan Gratis — Bulusan</title>
+  <meta name="description" content="Formulir pencatatan hasil cek kesehatan gratis Puskesmas Bulusan. Data peserta disimpan terenkripsi.">
+  <meta name="theme-color" content="#FCF9F5">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="form">
+
+  <div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+
+  <div class="wrap">
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <img src="assets/logo.png" alt="" width="38" height="38" decoding="async">
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Cek Kesehatan Gratis</span>
+            <span class="brand__sub">Puskesmas Bulusan</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="page-intro">
+        <h1>Pencatatan Hasil Pemeriksaan</h1>
+        <p>Isi data sesuai KTP peserta. Kolom bertanda <span class="field__req">*</span> wajib diisi, bagian opsional boleh dikosongkan bila tidak diperiksa.</p>
+      </div>
+    </header>
+
+    <noscript>
+      <div class="notice notice--warning" style="margin-bottom:16px">
+        <div class="notice__body">
+          <span class="notice__title">JavaScript dinonaktifkan</span>
+          <span>Formulir ini memerlukan JavaScript. Aktifkan JavaScript pada browser Anda, lalu muat ulang halaman.</span>
+        </div>
+      </div>
+    </noscript>
+
+    <!-- Keadaan memuat / tidak ada kegiatan -->
+    <div id="stateBox" class="stack" aria-live="polite"></div>
+
+    <form id="formCkg" novalidate hidden>
+
+      <!-- Banner lokasi terpilih -->
+      <div id="bannerLokasi" class="banner-lokasi" hidden>
+        <span class="banner-lokasi__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div class="banner-lokasi__body">
+          <span class="banner-lokasi__name" id="bannerNama">—</span>
+          <span class="banner-lokasi__meta" id="bannerMeta">—</span>
+        </div>
+      </div>
+
+      <!-- KARTU 1 — Tempat & identitas -->
+      <section class="card mt-4">
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">A</span>
+          <div class="card__titles">
+            <h2>Identitas Peserta</h2>
+            <p class="card__desc">Tulis persis seperti yang tertera pada KTP.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field" data-field="kegiatan">
+            <label class="field__label" for="kegiatan">
+              <span>Tempat Pelaksanaan <span class="field__req" aria-hidden="true">*</span></span>
+              <span class="field__hint" id="kegiatanLockTag" hidden>Lokasi terkunci</span>
+            </label>
+
+            <select id="kegiatan" name="kegiatan" aria-required="true" autocomplete="off">
+              <option value="">— Pilih tempat pelaksanaan —</option>
+            </select>
+
+            <input id="kegiatanLocked" type="text" readonly hidden aria-label="Tempat pelaksanaan terpilih">
+
+            <p class="field__hint is-visible" id="kegiatanHint">Pilih tempat sesuai kegiatan yang sedang berlangsung.</p>
+            <p class="field__error" id="err-kegiatan"></p>
+          </div>
+
+          <div class="field-grid field-grid--2">
+            <div class="field" data-field="nik">
+              <label class="field__label" for="nik">
+                <span>NIK <span class="field__req" aria-hidden="true">*</span></span>
+                <span class="field__counter" id="nikCounter">0/16 digit</span>
+              </label>
+              <input id="nik" name="nik" type="text" class="input-mono" inputmode="numeric" maxlength="16"
+                     autocomplete="off" spellcheck="false" placeholder="16 digit sesuai KTP"
+                     aria-required="true" aria-describedby="err-nik">
+              <p class="field__error" id="err-nik"></p>
+            </div>
+
+            <div class="field" data-field="nama">
+              <label class="field__label" for="nama">
+                <span>Nama Lengkap <span class="field__req" aria-hidden="true">*</span></span>
+              </label>
+              <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Siti Aminah"
+                     maxlength="120" aria-required="true" aria-describedby="err-nama">
+              <p class="field__error" id="err-nama"></p>
+            </div>
+
+            <div class="field" data-field="tanggalLahir">
+              <label class="field__label" for="tanggalLahir">
+                <span>Tanggal Lahir <span class="field__req" aria-hidden="true">*</span></span>
+              </label>
+              <input id="tanggalLahir" name="tanggalLahir" type="date" aria-required="true"
+                     aria-describedby="usiaHint err-tanggalLahir">
+              <p class="field__hint field__hint--accent" id="usiaHint">Usia akan dihitung otomatis.</p>
+              <p class="field__error" id="err-tanggalLahir"></p>
+            </div>
+
+            <div class="field" data-field="noHp">
+              <label class="field__label" for="noHp">
+                <span>No. HP <span class="tag-optional">Opsional</span></span>
+              </label>
+              <input id="noHp" name="noHp" type="tel" inputmode="tel" autocomplete="tel"
+                     maxlength="20" placeholder="Contoh: 0812 3456 7890"
+                     aria-describedby="err-noHp">
+              <p class="field__hint is-visible">Boleh dikosongkan bila tidak ada nomor HP.</p>
+              <p class="field__error" id="err-noHp"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="statusPerkawinan">
+            <span class="field__label" id="lbl-status">
+              <span>Status Perkawinan <span class="field__req" aria-hidden="true">*</span></span>
+            </span>
+            <div class="seg-group seg-group--4" role="radiogroup" aria-labelledby="lbl-status" aria-required="true">
+              <label class="seg">
+                <input type="radio" name="statusPerkawinan" value="Lajang" autocomplete="off">
+                <span class="seg__box">Lajang</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="statusPerkawinan" value="Nikah" autocomplete="off">
+                <span class="seg__box">Nikah</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="statusPerkawinan" value="Cerai Mati" autocomplete="off">
+                <span class="seg__box">Cerai Mati</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="statusPerkawinan" value="Cerai Hidup" autocomplete="off">
+                <span class="seg__box">Cerai Hidup</span>
+              </label>
+            </div>
+            <p class="field__error" id="err-statusPerkawinan"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU 2 — Fisik & laboratorium -->
+      <section class="card">
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">B</span>
+          <div class="card__titles">
+            <h2>Pengukuran Fisik &amp; Tensi</h2>
+            <p class="card__desc">Gunakan angka hasil pengukuran saat pemeriksaan.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-grid field-grid--3">
+            <div class="field" data-field="beratBadan">
+              <label class="field__label" for="beratBadan">
+                <span>Berat Badan <span class="field__req" aria-hidden="true">*</span></span>
+                <span class="field__unit">kg</span>
+              </label>
+              <input id="beratBadan" name="beratBadan" type="number" inputmode="decimal" step="0.1"
+                     min="1" max="500" placeholder="62.5" aria-required="true" aria-describedby="err-beratBadan">
+              <p class="field__error" id="err-beratBadan"></p>
+            </div>
+
+            <div class="field" data-field="tinggiBadan">
+              <label class="field__label" for="tinggiBadan">
+                <span>Tinggi Badan <span class="field__req" aria-hidden="true">*</span></span>
+                <span class="field__unit">cm</span>
+              </label>
+              <input id="tinggiBadan" name="tinggiBadan" type="number" inputmode="decimal" step="0.1"
+                     min="30" max="300" placeholder="165" aria-required="true" aria-describedby="imtHint err-tinggiBadan">
+              <p class="field__hint field__hint--accent" id="imtHint">IMT muncul setelah berat &amp; tinggi diisi.</p>
+              <p class="field__error" id="err-tinggiBadan"></p>
+            </div>
+
+            <div class="field" data-field="lingkarPerut">
+              <label class="field__label" for="lingkarPerut">
+                <span>Lingkar Perut <span class="field__req" aria-hidden="true">*</span></span>
+                <span class="field__unit">cm</span>
+              </label>
+              <input id="lingkarPerut" name="lingkarPerut" type="number" inputmode="decimal" step="0.1"
+                     min="20" max="300" placeholder="82" aria-required="true" aria-describedby="err-lingkarPerut">
+              <p class="field__error" id="err-lingkarPerut"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="tensi">
+            <span class="field__label" id="lbl-tensi">
+              <span>Tensi (Tekanan Darah) <span class="field__req" aria-hidden="true">*</span></span>
+              <span class="field__unit">mmHg</span>
+            </span>
+            <div class="field-split" role="group" aria-labelledby="lbl-tensi">
+              <div class="subfield">
+                <label class="subfield__label" for="tensiSistolik">Sistolik</label>
+                <input id="tensiSistolik" name="tensiSistolik" type="number" inputmode="numeric" step="1"
+                       min="60" max="300" placeholder="120" aria-required="true">
+              </div>
+              <div class="subfield">
+                <label class="subfield__label" for="tensiDiastolik">Diastolik</label>
+                <input id="tensiDiastolik" name="tensiDiastolik" type="number" inputmode="numeric" step="1"
+                       min="30" max="200" placeholder="80" aria-required="true">
+              </div>
+            </div>
+            <p class="field__hint is-visible">Contoh penulisan: 120 / 80 mmHg.</p>
+            <p class="field__error" id="err-tensi"></p>
+          </div>
+
+          <div class="field" data-field="gulaDarah">
+            <label class="field__label" for="gulaDarah">
+              <span>Gula Darah Sewaktu <span class="field__req" aria-hidden="true">*</span></span>
+              <span class="field__unit">mg/dL</span>
+            </label>
+            <input id="gulaDarah" name="gulaDarah" type="number" inputmode="numeric" step="1"
+                   min="20" max="900" placeholder="115" aria-required="true" aria-describedby="err-gulaDarah">
+            <p class="field__error" id="err-gulaDarah"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU 3 — Indera, gigi, aktivitas -->
+      <section class="card">
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">C</span>
+          <div class="card__titles">
+            <h2>Indera, Gigi &amp; Aktivitas Fisik</h2>
+            <p class="card__desc">Pilih satu kondisi sesuai hasil pemeriksaan.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field" data-field="mata">
+            <span class="field__label" id="lbl-mata">
+              <span>Mata <span class="field__req" aria-hidden="true">*</span></span>
+            </span>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-mata">
+              <label class="seg">
+                <input type="radio" name="mata" value="Normal" autocomplete="off">
+                <span class="seg__box">Normal</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="mata" value="Ada Gangguan" autocomplete="off">
+                <span class="seg__box">Ada Gangguan</span>
+              </label>
+            </div>
+            <p class="field__error" id="err-mata"></p>
+          </div>
+
+          <div class="field" data-field="telinga">
+            <span class="field__label" id="lbl-telinga">
+              <span>Telinga <span class="field__req" aria-hidden="true">*</span></span>
+            </span>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-telinga">
+              <label class="seg">
+                <input type="radio" name="telinga" value="Normal" autocomplete="off">
+                <span class="seg__box">Normal</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="telinga" value="Ada Gangguan" autocomplete="off">
+                <span class="seg__box">Ada Gangguan</span>
+              </label>
+            </div>
+            <p class="field__error" id="err-telinga"></p>
+          </div>
+
+          <div class="field" data-field="gigi">
+            <span class="field__label" id="lbl-gigi">
+              <span>Gigi <span class="field__req" aria-hidden="true">*</span></span>
+            </span>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-gigi">
+              <label class="seg">
+                <input type="radio" name="gigi" value="Normal" autocomplete="off">
+                <span class="seg__box">Normal</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="gigi" value="Karies" autocomplete="off">
+                <span class="seg__box">Ada Gangguan / Karies</span>
+              </label>
+            </div>
+            <p class="field__error" id="err-gigi"></p>
+          </div>
+
+          <div class="field" data-field="aktivitasFisik">
+            <span class="field__label" id="lbl-aktivitas">
+              <span>Aktivitas Fisik <span class="field__req" aria-hidden="true">*</span></span>
+            </span>
+            <div class="seg-group seg-group--single" role="radiogroup" aria-labelledby="lbl-aktivitas">
+              <label class="seg seg--wide">
+                <input type="radio" name="aktivitasFisik" value="Cukup" autocomplete="off">
+                <span class="seg__box">Cukup (150 menit atau lebih per minggu)</span>
+              </label>
+              <label class="seg seg--wide">
+                <input type="radio" name="aktivitasFisik" value="Kurang" autocomplete="off">
+                <span class="seg__box">Kurang (di bawah 150 menit per minggu)</span>
+              </label>
+            </div>
+            <p class="field__error" id="err-aktivitasFisik"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU 4 — Opsional -->
+      <section class="card card--optional">
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">D</span>
+          <div class="card__titles">
+            <h2>Pemeriksaan Tambahan <span class="tag-optional">Opsional</span></h2>
+            <p class="card__desc">Kosongkan jika tidak diperiksa atau tidak ditanyakan.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field" data-field="merokok">
+            <span class="field__label" id="lbl-merokok">
+              <span>Merokok</span>
+            </span>
+            <div class="seg-group" role="radiogroup" aria-labelledby="lbl-merokok">
+              <label class="seg">
+                <input type="radio" name="merokok" value="Ya" autocomplete="off">
+                <span class="seg__box">Ya</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="merokok" value="Tidak" autocomplete="off">
+                <span class="seg__box">Tidak</span>
+              </label>
+              <label class="seg seg--wide">
+                <input type="radio" name="merokok" value="" autocomplete="off">
+                <span class="seg__box">Tidak ditanyakan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-grid field-grid--2">
+            <div class="field" data-field="kolesterol">
+              <label class="field__label" for="kolesterol">
+                <span>Kolesterol Total</span>
+                <span class="field__unit">mg/dL</span>
+              </label>
+              <input id="kolesterol" name="kolesterol" type="number" inputmode="numeric" step="1"
+                     min="20" max="900" placeholder="185" aria-describedby="err-kolesterol">
+              <p class="field__error" id="err-kolesterol"></p>
+            </div>
+
+            <div class="field" data-field="asamUrat">
+              <label class="field__label" for="asamUrat">
+                <span>Asam Urat</span>
+                <span class="field__unit">mg/dL</span>
+              </label>
+              <input id="asamUrat" name="asamUrat" type="number" inputmode="decimal" step="0.1"
+                     min="0.1" max="30" placeholder="5.8" aria-describedby="err-asamUrat">
+              <p class="field__error" id="err-asamUrat"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions form-actions--sticky">
+        <p class="form-actions__note">
+          NIK dienkripsi di server sebelum disimpan. Data hanya dipakai untuk pencatatan kegiatan.
+        </p>
+        <button type="submit" class="btn btn--primary" id="btnSubmit">
+          <span id="btnSubmitLabel">Simpan Data Pemeriksaan</span>
+        </button>
+      </div>
+    </form>
+
+    <footer class="site-footer">
+      <p>Cek Kesehatan Gratis Puskesmas Bulusan · Pencatatan peserta &amp; hasil skrining</p>
+    </footer>
+  </div>
+
+  <script src="js/lib/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

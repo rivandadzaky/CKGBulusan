@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /dashboard.html
+Disallow: /login.html
+Allow: /
+
+# Formulir peserta boleh diindeks agar warga mudah menemukannya.
